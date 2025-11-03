@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting Real: A Journey from Surface to Depth</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Earth Tones Palette */
+            --sage: #87A878;
+            --deep-sage: #6B8E5F;
+            --terracotta: #C97B63;
+            --soft-clay: #D4A373;
+            --warm-sand: #E8D5C4;
+            --muted-teal: #5B8A8A;
+            --soft-lavender: #B19CD9;
+            --warm-gray: #8B8680;
+            --charcoal: #3E3E3E;
+            --pearl: #F5F3EF;
+            --cream: #FFF8F0;
+            
+            /* Gradients */
+            --gradient-earth: linear-gradient(135deg, #87A878 0%, #5B8A8A 100%);
+            --gradient-warm: linear-gradient(135deg, #D4A373 0%, #C97B63 100%);
+            --gradient-calm: linear-gradient(135deg, #B19CD9 0%, #5B8A8A 100%);
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+            --shadow-xl: 0 16px 48px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #F5F3EF 0%, #E8D5C4 100%);
+            min-height: 100vh;
+            color: var(--charcoal);
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        /* Sophisticated floating elements */
+        .ambient-shape {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            animation: drift 25s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #87A878 0%, transparent 70%);
+            top: -150px;
+            right: -100px;
+        }
+
+        .shape-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #B19CD9 0%, transparent 70%);
+            bottom: -200px;
+            left: -150px;
+            animation-delay: -8s;
+        }
+
+        .shape-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #5B8A8A 0%, transparent 70%);
+            top: 40%;
+            right: 5%;
+            animation-delay: -15s;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            33% { transform: translate(40px, -40px) rotate(5deg) scale(1.05); }
+            66% { transform: translate(-30px, 30px) rotate(-5deg) scale(0.95); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header with improved hierarchy */
+        .header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-eyebrow {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-earth);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--warm-gray);
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Improved Progress Tracker */
+        .progress-container {
+            margin-bottom: 4rem;
+            animation: fadeIn 0.6s ease 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-tracker {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            position: relative;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: var(--shadow-md);
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 50%;
+            left: 2rem;
+            right: 2rem;
+            height: 2px;
+            background: linear-gradient(to right, var(--sage) 0%, rgba(135, 168, 120, 0.2) 100%);
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+
+        .progress-step {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 1.5rem 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .progress-step-inner {
+            background: white;
+            border-radius: 16px;
+            padding: 1.25rem;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 2px solid transparent;
+        }
+
+        .progress-step:not(.locked):hover .progress-step-inner {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--sage);
+        }
+
+        .progress-step.completed .progress-step-inner {
+            background: var(--gradient-earth);
+            color: white;
+        }
+
+        .progress-step.active .progress-step-inner {
+            background: var(--gradient-warm);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .progress-step.locked {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .step-symbol {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .step-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .step-number {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.25rem;
+        }
+
+        /* Page transitions */
+        .page {
+            display: none;
+            animation: pageEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes pageEnter {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px) scale(0.98);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Glassmorphism Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 2rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-earth);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+            border-color: rgba(255, 255, 255, 1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card-symbol {
+            width: 56px;
+            height: 56px;
+            background: var(--gradient-earth);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-title {
+            flex: 1;
+        }
+
+        .card-title h2 {
+            font-size: 2rem;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .card-title p {
+            color: var(--warm-gray);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Section dividers */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--sage), transparent);
+            margin: 3rem 0;
+            opacity: 0.3;
+        }
+
+        /* Improved interaction cards */
+        .interactive-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--charcoal);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-description {
+            color: var(--warm-gray);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .choice-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            border: 2px solid rgba(135, 168, 120, 0.2);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .choice-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-earth);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .choice-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--sage);
+        }
+
+        .choice-card.selected {
+            background: var(--gradient-earth);
+            color: white;
+            border-color: var(--deep-sage);
+            box-shadow: var(--shadow-md);
+        }
+
+        .choice-card.selected::before {
+            opacity: 1;
+        }
+
+        .choice-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .choice-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--charcoal);
+        }
+
+        .choice-card.selected h3 {
+            color: white;
+        }
+
+        .choice-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--warm-gray);
+        }
+
+        .choice-card.selected p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .selection-indicator {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--sage);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .choice-card.selected .selection-indicator {
+            background: white;
+            border-color: white;
+        }
+
+        .selection-indicator::after {
+            content: '✓';
+            font-size: 0.85rem;
+            color: var(--sage);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .choice-card.selected .selection-indicator::after {
+            opacity: 1;
+        }
+
+        /* Improved slider design */
+        .slider-container {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(135, 168, 120, 0.2);
+        }
+
+        .slider-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            gap: 2rem;
+        }
+
+        .slider-label {
+            font-size: 0.9rem;
+            color: var(--warm-gray);
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .slider-label:first-child {
+            text-align: left;
+        }
+
+        .slider-label:last-child {
+            text-align: right;
+        }
+
+        .slider-track {
+            position: relative;
+            height: 8px;
+            background: linear-gradient(to right, 
+                var(--terracotta) 0%, 
+                var(--sage) 50%, 
+                var(--muted-teal) 100%);
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 10px;
+            background: transparent;
+            outline: none;
+            -webkit-appearance: none;
+            position: relative;
+            z-index: 2;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 3px solid var(--sage);
+            transition: all 0.3s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 3px solid var(--sage);
+            transition: all 0.3s ease;
+        }
+
+        input[type="range"]::-moz-range-thumb:hover {
+            transform: scale(1.15);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+
+        .slider-value {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(135, 168, 120, 0.1);
+            border-radius: 12px;
+            color: var(--deep-sage);
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        /* Drag and Drop improvements */
+        .drag-section {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .drag-instructions {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            border-left: 4px solid var(--sage);
+        }
+
+        .drag-instructions h3 {
+            font-size: 1.2rem;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .drag-instructions p {
+            color: var(--warm-gray);
+            font-size: 0.95rem;
+        }
+
+        .drag-zone {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .drop-zone {
+            background: white;
+            border: 2px dashed rgba(135, 168, 120, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            min-height: 350px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .drop-zone.drag-over {
+            background: rgba(135, 168, 120, 0.05);
+            border-color: var(--sage);
+            border-style: solid;
+            transform: scale(1.02);
+            box-shadow: var(--shadow-md);
+        }
+
+        .drop-zone h3 {
+            font-size: 1.2rem;
+            color: var(--charcoal);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(135, 168, 120, 0.2);
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .drag-card {
+            background: linear-gradient(135deg, #FFF 0%, #F5F3EF 100%);
+            padding: 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+            cursor: move;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid rgba(135, 168, 120, 0.15);
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+
+        .drag-card:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: var(--shadow-md);
+            border-color: var(--sage);
+        }
+
+        .drag-card.dragging {
+            opacity: 0.4;
+            transform: rotate(2deg) scale(0.95);
+        }
+
+        .traits-pool {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            background: var(--gradient-earth);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: var(--shadow-md);
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--deep-sage);
+            border: 2px solid var(--sage);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(135, 168, 120, 0.1);
+            border-color: var(--deep-sage);
+        }
+
+        .btn-pass {
+            background: var(--gradient-warm);
+        }
+
+        /* Safety button */
+        .safety-bar {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 100;
+        }
+
+        .safety-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            box-shadow: var(--shadow-lg);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+        }
+
+        .safety-btn:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .safety-btn.ground {
+            background: var(--gradient-earth);
+            color: white;
+        }
+
+        /* Modal improvements */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInModal 0.3s ease;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3.5rem;
+            border-radius: 24px;
+            max-width: 600px;
+            margin: 2rem;
+            box-shadow: var(--shadow-xl);
+            text-align: center;
+            animation: slideUpModal 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUpModal {
+            from { 
+                opacity: 0; 
+                transform: translateY(40px) scale(0.95);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-content h2 {
+            color: var(--deep-sage);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .modal-content p {
+            color: var(--warm-gray);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .breathing-circle {
+            width: 180px;
+            height: 180px;
+            margin: 2.5rem auto;
+            border-radius: 50%;
+            background: var(--gradient-earth);
+            animation: breathe 4s infinite ease-in-out;
+            box-shadow: 0 0 40px rgba(135, 168, 120, 0.3);
+        }
+
+        @keyframes breathe {
+            0%, 100% { 
+                transform: scale(1); 
+                opacity: 0.7;
+                box-shadow: 0 0 40px rgba(135, 168, 120, 0.3);
+            }
+            50% { 
+                transform: scale(1.15); 
+                opacity: 1;
+                box-shadow: 0 0 60px rgba(135, 168, 120, 0.5);
+            }
+        }
+
+        /* Welcome card special styling */
+        .welcome-content {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(135, 168, 120, 0.2);
+        }
+
+        .welcome-content p {
+            margin-bottom: 1.25rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--charcoal);
+        }
+
+        .info-box {
+            background: rgba(135, 168, 120, 0.08);
+            border-radius: 16px;
+            padding: 2rem;
+            border-left: 4px solid var(--sage);
+        }
+
+        .info-box h3 {
+            color: var(--deep-sage);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-list li {
+            padding: 0.75rem 0;
+            color: var(--charcoal);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .info-list li::before {
+            content: '→';
+            color: var(--sage);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Summary improvements */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(135, 168, 120, 0.2);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .summary-card h3 {
+            color: var(--deep-sage);
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(135, 168, 120, 0.2);
+        }
+
+        .summary-item {
+            padding: 1rem;
+            background: rgba(135, 168, 120, 0.05);
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            color: var(--charcoal);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .summary-item strong {
+            color: var(--deep-sage);
+        }
+
+        /* Textarea improvements */
+        textarea {
+            width: 100%;
+            padding: 1.25rem;
+            border: 2px solid rgba(135, 168, 120, 0.3);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 120px;
+            transition: all 0.3s ease;
+            background: white;
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--sage);
+            box-shadow: 0 0 0 3px rgba(135, 168, 120, 0.1);
+        }
+
+        textarea::placeholder {
+            color: var(--warm-gray);
+            opacity: 0.6;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1024px) {
+            .progress-tracker {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.25rem;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .card {
+                padding: 2rem;
+            }
+
+            .progress-tracker {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+            }
+
+            .progress-line {
+                display: none;
+            }
+
+            .choice-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .drag-zone {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* Loading state */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Ambient shapes -->
+    <div class="ambient-shape shape-1"></div>
+    <div class="ambient-shape shape-2"></div>
+    <div class="ambient-shape shape-3"></div>
+
+    <!-- Safety button -->
+    <div class="safety-bar">
+        <button class="safety-btn ground" onclick="openGroundingModal()" 
+                title="Take a grounding breath" aria-label="Open grounding exercise">
+            ◎
+        </button>
+    </div>
+
+    <!-- Grounding Modal -->
+    <div id="groundingModal" class="modal">
+        <div class="modal-content">
+            <h2>Pause & Ground</h2>
+            <p>Watch the circle expand and contract.</p>
+            <div class="breathing-circle"></div>
+            <p><strong>Inhale</strong> as it expands</p>
+            <p><strong>Exhale</strong> as it contracts</p>
+            <p style="margin-top: 2rem; font-size: 0.95rem; opacity: 0.8;">Take as long as you need.</p>
+            <button class="btn" onclick="closeGroundingModal()" style="margin-top: 2rem;">Continue</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-eyebrow">Progressive Vulnerability Journey</div>
+            <h1>Getting Real</h1>
+            <p class="subtitle">From surface to depth—discovering who you are underneath it all</p>
+        </header>
+
+        <!-- Progress Tracker -->
+        <div class="progress-container">
+            <div class="progress-tracker" id="progressTracker">
+                <div class="progress-line"></div>
+            </div>
+        </div>
+
+        <!-- WELCOME PAGE -->
+        <div class="page active" id="welcomePage">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-symbol">◈</div>
+                    <div class="card-title">
+                        <h2>Welcome</h2>
+                        <p>Let's figure out who you actually are</p>
+                    </div>
+                </div>
+
+                <div class="welcome-content">
+                    <p>We're going to explore who you are—not just the surface stuff, but eventually the things that really matter.</p>
+                    <p>We won't dive straight into the deep, vulnerable territory. That would be uncomfortable and counterproductive.</p>
+                    <p>Instead, we'll start with easy questions—music, activities, aesthetics—and gradually move toward more meaningful topics like identity, relationships, and core values.</p>
+                    <p>This is your journey. Go at your own pace, skip what doesn't feel right, and share what you're comfortable sharing.</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>How This Journey Works</h3>
+                    <ul class="info-list">
+                        <li>You can pass on any level or question</li>
+                        <li>Everything can be kept private or shared with your group</li>
+                        <li>There are no right or wrong answers</li>
+                        <li>Each level unlocks the next as you progress</li>
+                        <li>Use the grounding button (◎) anytime you need a moment</li>
+                    </ul>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn" onclick="startJourney()">Begin Journey</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEVEL 1 -->
+        <div class="page" id="level1Page">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-symbol">♪</div>
+                    <div class="card-title">
+                        <h2>Level 1: Surface & Style</h2>
+                        <p>The easy stuff—what you're into, how you express yourself</p>
+                    </div>
+                </div>
+
+                <div id="level1Content"></div>
+
+                <div class="button-group">
+                    <button class="btn" onclick="completeLevel(1)">Continue</button>
+                    <button class="btn btn-pass" onclick="passLevel(1)">Skip This Level</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEVEL 2 -->
+        <div class="page" id="level2Page">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-symbol">◐</div>
+                    <div class="card-title">
+                        <h2>Level 2: Inner Patterns</h2>
+                        <p>How you operate in the world—energy, processing, decision-making</p>
+                    </div>
+                </div>
+
+                <div id="level2Content"></div>
+
+                <div class="button-group">
+                    <button class="btn" onclick="completeLevel(2)">Continue</button>
+                    <button class="btn btn-pass" onclick="passLevel(2)">Skip This Level</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEVEL 3 -->
+        <div class="page" id="level3Page">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-symbol">◇</div>
+                    <div class="card-title">
+                        <h2>Level 3: Connection & Belonging</h2>
+                        <p>What matters in relationships, how you show up for others</p>
+                    </div>
+                </div>
+
+                <div id="level3Content"></div>
+
+                <div class="button-group">
+                    <button class="btn" onclick="completeLevel(3)">Continue</button>
+                    <button class="btn btn-pass" onclick="passLevel(3)">Skip This Level</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEVEL 4 -->
+        <div class="page" id="level4Page">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-symbol">◬</div>
+                    <div class="card-title">
+                        <h2>Level 4: Transformation</h2>
+                        <p>Who you were, who you're becoming—the journey of change</p>
+                    </div>
+                </div>
+
+                <div id="level4Content"></div>
+
+                <div class="button-group">
+                    <button class="btn" onclick="completeLevel(4)">Continue</button>
+                    <button class="btn btn-pass" onclick="passLevel(4)">Skip This Level</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEVEL 5 -->
+        <div class="page" id="level5Page">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-symbol">✦</div>
+                    <div class="card-title">
+                        <h2>Level 5: Core Values</h2>
+                        <p>The deepest layer—what truly matters to you</p>
+                    </div>
+                </div>
+
+                <div id="level5Content"></div>
+
+                <div class="button-group">
+                    <button class="btn" onclick="completeLevel(5)">Complete Journey</button>
+                    <button class="btn btn-pass" onclick="passLevel(5)">Skip This Level</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTEGRATION PAGE -->
+        <div class="page" id="integrationPage">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-symbol">⬡</div>
+                    <div class="card-title">
+                        <h2>Your Journey Map</h2>
+                        <p>Reflecting on what you've discovered</p>
+                    </div>
+                </div>
+
+                <div id="summaryContent" class="summary-grid"></div>
+
+                <div class="section-divider"></div>
+
+                <div class="info-box">
+                    <h3>Integration Questions</h3>
+                    <ul class="info-list">
+                        <li>What surprised you about your responses?</li>
+                        <li>How have your values shifted over time?</li>
+                        <li>Which values feel most authentic to who you are now?</li>
+                        <li>What did you learn from others' answers in your group?</li>
+                        <li>Which value do you want to embody more fully?</li>
+                    </ul>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn" onclick="location.reload()">Start New Journey</button>
+                    <button class="btn btn-secondary" onclick="navigateToLevel(0)">Return to Beginning</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // App State
+        const appState = {
+            currentLevel: 0,
+            levelsCompleted: [],
+            selections: {
+                level1: {},
+                level2: {},
+                level3: {},
+                level4: { before: [], becoming: [] },
+                level5: { before: [], becoming: [], wantToBe: [] }
+            }
+        };
+
+        // Level Configuration with symbols
+        const levels = [
+            { id: 1, name: 'Surface', symbol: '♪', label: 'Level 1' },
+            { id: 2, name: 'Patterns', symbol: '◐', label: 'Level 2' },
+            { id: 3, name: 'Connection', symbol: '◇', label: 'Level 3' },
+            { id: 4, name: 'Transform', symbol: '◬', label: 'Level 4' },
+            { id: 5, name: 'Core Values', symbol: '✦', label: 'Level 5' }
+        ];
+
+        // Initialize Progress Tracker
+        function initProgressTracker() {
+            const tracker = document.getElementById('progressTracker');
+            tracker.innerHTML = levels.map((level, index) => {
+                const isCompleted = appState.levelsCompleted.includes(level.id);
+                const isActive = appState.currentLevel === index;
+                const isLocked = !isCompleted && !isActive && appState.currentLevel < index;
+                
+                let classes = 'progress-step';
+                if (isCompleted) classes += ' completed';
+                if (isActive) classes += ' active';
+                if (isLocked) classes += ' locked';
+
+                return `
+                    <div class="${classes}" onclick="tryNavigateToLevel(${index})">
+                        <div class="progress-step-inner">
+                            <span class="step-symbol">${level.symbol}</span>
+                            <div class="step-label">${level.name}</div>
+                            <div class="step-number">${level.label}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startJourney() {
+            appState.currentLevel = 0;
+            initProgressTracker();
+            loadLevel1();
+            showPage('level1Page');
+        }
+
+        function tryNavigateToLevel(levelIndex) {
+            if (levelIndex <= appState.currentLevel || appState.levelsCompleted.includes(levels[levelIndex].id)) {
+                navigateToLevel(levelIndex);
+            }
+        }
+
+        function navigateToLevel(levelIndex) {
+            appState.currentLevel = levelIndex;
+            initProgressTracker();
+            
+            if (levelIndex === 0) loadLevel1();
+            else if (levelIndex === 1) loadLevel2();
+            else if (levelIndex === 2) loadLevel3();
+            else if (levelIndex === 3) loadLevel4();
+            else if (levelIndex === 4) loadLevel5();
+            
+            const pageId = levelIndex < 5 ? `level${levelIndex + 1}Page` : 'integrationPage';
+            showPage(pageId);
+        }
+
+        // Level Completion
+        function completeLevel(levelNum) {
+            if (!appState.levelsCompleted.includes(levelNum)) {
+                appState.levelsCompleted.push(levelNum);
+            }
+            
+            if (levelNum < 5) {
+                appState.currentLevel = levelNum;
+                initProgressTracker();
+                loadNextLevel(levelNum + 1);
+                showPage(`level${levelNum + 1}Page`);
+            } else {
+                generateSummary();
+                showPage('integrationPage');
+            }
+        }
+
+        function passLevel(levelNum) {
+            if (confirm('Skip this level? You can always come back to it later.')) {
+                completeLevel(levelNum);
+            }
+        }
+
+        function loadNextLevel(levelNum) {
+            switch(levelNum) {
+                case 2: loadLevel2(); break;
+                case 3: loadLevel3(); break;
+                case 4: loadLevel4(); break;
+                case 5: loadLevel5(); break;
+            }
+        }
+
+        // Grounding Modal
+        function openGroundingModal() {
+            document.getElementById('groundingModal').classList.add('active');
+        }
+
+        function closeGroundingModal() {
+            document.getElementById('groundingModal').classList.remove('active');
+        }
+
+        // LEVEL 1: Surface & Style
+        function loadLevel1() {
+            const categories = [
+                {
+                    title: 'Music Preferences',
+                    description: 'What genres or vibes resonate with you?',
+                    options: ['Hip Hop/Rap', 'Pop', 'Rock/Alternative', 'Country', 'R&B/Soul', 'EDM/Electronic', 'Indie', "Whatever's Playing"]
+                },
+                {
+                    title: 'How You Spend Time',
+                    description: 'Activities that feel natural to you',
+                    options: ['Gaming', 'Social Media', 'Sports/Movement', 'Creative Projects', 'With Friends', 'Solo Time', 'Shows/Movies', 'Music/Playlists']
+                },
+                {
+                    title: 'Aesthetic Expression',
+                    description: 'Visual styles that feel like you',
+                    options: ['Dark & Moody', 'Bright & Colorful', 'Minimalist', 'Vintage/Retro', 'Athletic', 'Artsy/Creative', 'Streetwear', 'Intuitive Mix']
+                }
+            ];
+
+            let html = '';
+            categories.forEach((cat, catIndex) => {
+                html += `
+                    <div class="interactive-section">
+                        <div class="section-header">
+                            <h3 class="section-title">${cat.title}</h3>
+                            <p class="section-description">${cat.description}</p>
+                        </div>
+                        <div class="choice-grid">
+                            ${cat.options.map((option, optIndex) => `
+                                <div class="choice-card" 
+                                     data-level="1" 
+                                     data-category="${catIndex}" 
+                                     data-index="${optIndex}" 
+                                     data-value="${option.replace(/"/g, '&quot;')}"
+                                     id="level1-${catIndex}-${optIndex}">
+                                    <div class="choice-content">
+                                        <h3>${option}</h3>
+                                    </div>
+                                    <div class="selection-indicator"></div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    ${catIndex < categories.length - 1 ? '<div class="section-divider"></div>' : ''}
+                `;
+            });
+
+            document.getElementById('level1Content').innerHTML = html;
+            
+            document.querySelectorAll('#level1Content .choice-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const level = parseInt(this.dataset.level);
+                    const category = parseInt(this.dataset.category);
+                    const index = parseInt(this.dataset.index);
+                    const value = this.dataset.value;
+                    selectChoice(level, category, index, value);
+                });
+            });
+        }
+
+        function selectChoice(level, category, index, value) {
+            const card = document.getElementById(`level${level}-${category}-${index}`);
+            card.classList.toggle('selected');
+            
+            const key = `level${level}`;
+            if (!appState.selections[key][category]) {
+                appState.selections[key][category] = [];
+            }
+            
+            const selIndex = appState.selections[key][category].indexOf(value);
+            if (selIndex > -1) {
+                appState.selections[key][category].splice(selIndex, 1);
+            } else {
+                appState.selections[key][category].push(value);
+            }
+        }
+
+        // LEVEL 2: Inner Patterns
+        function loadLevel2() {
+            const sliders = [
+                {
+                    question: 'Social Energy: Where do you recharge?',
+                    left: 'Alone Time',
+                    right: 'With People',
+                    id: 'social'
+                },
+                {
+                    question: 'Communication: How do you prefer to connect?',
+                    left: 'One-on-One',
+                    right: 'Group Settings',
+                    id: 'communication'
+                },
+                {
+                    question: 'Decision Making: How do you process choices?',
+                    left: 'Think Through',
+                    right: 'Feel Through',
+                    id: 'decisions'
+                },
+                {
+                    question: 'Activity Style: What kind of activities appeal to you?',
+                    left: 'Calm & Restful',
+                    right: 'Active & Energetic',
+                    id: 'fun'
+                },
+                {
+                    question: 'Processing Difficulty: When something bothers you...',
+                    left: 'Need Solitude',
+                    right: 'Need Conversation',
+                    id: 'processing'
+                }
+            ];
+
+            let html = sliders.map(slider => `
+                <div class="slider-container">
+                    <div class="slider-question">${slider.question}</div>
+                    <div class="slider-labels">
+                        <div class="slider-label">${slider.left}</div>
+                        <div class="slider-label">${slider.right}</div>
+                    </div>
+                    <div class="slider-track">
+                        <input type="range" min="0" max="100" value="50" 
+                               id="slider-${slider.id}" 
+                               data-slider-id="${slider.id}"
+                               aria-label="${slider.question}">
+                    </div>
+                    <div class="slider-value" id="value-${slider.id}">Balanced</div>
+                </div>
+            `).join('');
+
+            document.getElementById('level2Content').innerHTML = html;
+            
+            document.querySelectorAll('#level2Content input[type="range"]').forEach(slider => {
+                slider.addEventListener('input', function() {
+                    updateSliderValue(this.dataset.sliderId, this.value);
+                });
+            });
+        }
+
+        function updateSliderValue(id, value) {
+            const valueDiv = document.getElementById(`value-${id}`);
+            let text = 'Balanced';
+            if (value < 25) text = 'Strongly Left';
+            else if (value < 45) text = 'Leans Left';
+            else if (value > 75) text = 'Strongly Right';
+            else if (value > 55) text = 'Leans Right';
+            
+            valueDiv.textContent = text;
+            
+            if (!appState.selections.level2[id]) {
+                appState.selections.level2[id] = {};
+            }
+            appState.selections.level2[id].value = value;
+        }
+
+        // LEVEL 3: Connection & Belonging
+        function loadLevel3() {
+            const friendshipQualities = [
+                { name: 'Loyalty', desc: 'Always having your back' },
+                { name: 'Honesty', desc: 'Truth even when difficult' },
+                { name: 'Fun', desc: 'Laughter and lightness' },
+                { name: 'Understanding', desc: 'Getting you without judgment' },
+                { name: 'Supportive', desc: 'Present in wins and losses' },
+                { name: 'Trustworthy', desc: 'Keeping confidences' },
+                { name: 'Authentic', desc: 'No pretense' },
+                { name: 'Available', desc: 'Showing up when needed' },
+                { name: 'Growth-Minded', desc: 'Encouraging evolution' },
+                { name: 'Accepting', desc: 'Loving as-is' }
+            ];
+
+            const dealbreakers = ['Lying', 'Drama/Gossip', 'Unreliability', 'Judgment', 'Disrespect', 'Using People', 'Jealousy', 'Enabling Harm'];
+            const careStyles = ['Quality Time', 'Affirmation', 'Acts of Service', 'Physical Touch', 'Gifts', 'Presence'];
+
+            const html = `
+                <div class="interactive-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Friendship Essentials</h3>
+                        <p class="section-description">Choose your top 5 most important qualities</p>
+                    </div>
+                    <div class="choice-grid">
+                        ${friendshipQualities.map((qual, i) => `
+                            <div class="choice-card" data-type="friendship" data-index="${i}" data-value="${qual.name}" id="friendship-${i}">
+                                <div class="choice-content">
+                                    <h3>${qual.name}</h3>
+                                    <p>${qual.desc}</p>
+                                </div>
+                                <div class="selection-indicator"></div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <div class="interactive-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Boundaries</h3>
+                        <p class="section-description">What crosses the line for you?</p>
+                    </div>
+                    <div class="choice-grid">
+                        ${dealbreakers.map((db, i) => `
+                            <div class="choice-card" data-type="dealbreaker" data-index="${i}" data-value="${db}" id="dealbreaker-${i}">
+                                <div class="choice-content">
+                                    <h3>${db}</h3>
+                                </div>
+                                <div class="selection-indicator"></div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <div class="interactive-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Expressing Care</h3>
+                        <p class="section-description">How you show people they matter</p>
+                    </div>
+                    <div class="choice-grid">
+                        ${careStyles.map((care, i) => `
+                            <div class="choice-card" data-type="care" data-index="${i}" data-value="${care}" id="care-${i}">
+                                <div class="choice-content">
+                                    <h3>${care}</h3>
+                                </div>
+                                <div class="selection-indicator"></div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('level3Content').innerHTML = html;
+            
+            document.querySelectorAll('#level3Content .choice-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const type = this.dataset.type;
+                    const index = parseInt(this.dataset.index);
+                    const value = this.dataset.value;
+                    
+                    if (type === 'friendship') toggleFriendshipQuality(index, value);
+                    else if (type === 'dealbreaker') toggleDealbreaker(index, value);
+                    else if (type === 'care') toggleCareStyle(index, value);
+                });
+            });
+        }
+
+        function toggleFriendshipQuality(index, value) {
+            const card = document.getElementById(`friendship-${index}`);
+            
+            if (!appState.selections.level3.friendshipQualities) {
+                appState.selections.level3.friendshipQualities = [];
+            }
+            
+            const idx = appState.selections.level3.friendshipQualities.indexOf(value);
+            if (idx > -1) {
+                appState.selections.level3.friendshipQualities.splice(idx, 1);
+                card.classList.remove('selected');
+            } else {
+                if (appState.selections.level3.friendshipQualities.length < 5) {
+                    appState.selections.level3.friendshipQualities.push(value);
+                    card.classList.add('selected');
+                } else {
+                    alert('Please select only your top 5 qualities');
+                }
+            }
+        }
+
+        function toggleDealbreaker(index, value) {
+            const card = document.getElementById(`dealbreaker-${index}`);
+            
+            if (!appState.selections.level3.dealbreakers) {
+                appState.selections.level3.dealbreakers = [];
+            }
+            
+            const idx = appState.selections.level3.dealbreakers.indexOf(value);
+            if (idx > -1) {
+                appState.selections.level3.dealbreakers.splice(idx, 1);
+                card.classList.remove('selected');
+            } else {
+                appState.selections.level3.dealbreakers.push(value);
+                card.classList.add('selected');
+            }
+        }
+
+        function toggleCareStyle(index, value) {
+            const card = document.getElementById(`care-${index}`);
+            
+            if (!appState.selections.level3.careStyles) {
+                appState.selections.level3.careStyles = [];
+            }
+            
+            const idx = appState.selections.level3.careStyles.indexOf(value);
+            if (idx > -1) {
+                appState.selections.level3.careStyles.splice(idx, 1);
+                card.classList.remove('selected');
+            } else {
+                appState.selections.level3.careStyles.push(value);
+                card.classList.add('selected');
+            }
+        }
+
+        // LEVEL 4: Transformation
+        function loadLevel4() {
+            const traits = [
+                'Numb', 'Authentic', 'Hiding', 'Honest', 'Isolated', 'Connected',
+                'Reckless', 'Thoughtful', 'Avoidant', 'Present', 'Performing', 'Real',
+                'Self-Destructive', 'Self-Caring', 'Closed Off', 'Open',
+                'Reactive', 'Responsive', 'Lost', 'Finding Direction'
+            ];
+
+            const html = `
+                <div class="drag-section">
+                    <div class="drag-instructions">
+                        <h3>Sort Your Transformation</h3>
+                        <p>Drag traits into either column to map your journey. Some might fit both. Some might fit neither. Trust your instinct.</p>
+                    </div>
+
+                    <div class="drag-zone">
+                        <div class="drop-zone" id="beforeZone" data-zone="before">
+                            <h3>Who I Was Before</h3>
+                        </div>
+                        <div class="drop-zone" id="becomingZone" data-zone="becoming">
+                            <h3>Who I'm Becoming</h3>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <div class="section-header">
+                            <h3 class="section-title">Available Traits</h3>
+                            <p class="section-description">Drag these to sort them</p>
+                        </div>
+                        <div class="traits-pool">
+                            ${traits.map(trait => `
+                                <div class="drag-card" draggable="true" 
+                                     id="trait-${trait.replace(/\s+/g, '-')}" 
+                                     data-trait="${trait}">
+                                    ${trait}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <div class="interactive-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Reflecting on Change</h3>
+                        <p class="section-description">What's the most significant shift you notice?</p>
+                    </div>
+                    <textarea id="level4Reflection" 
+                              placeholder="Take your time with this..."></textarea>
+                </div>
+            `;
+
+            document.getElementById('level4Content').innerHTML = html;
+            
+            document.querySelectorAll('.drag-card').forEach(card => {
+                card.addEventListener('dragstart', handleDragStart);
+                card.addEventListener('dragend', handleDragEnd);
+            });
+
+            document.querySelectorAll('.drop-zone').forEach(zone => {
+                zone.addEventListener('dragover', handleDragOver);
+                zone.addEventListener('dragleave', handleDragLeave);
+                zone.addEventListener('drop', handleDrop);
+            });
+        }
+
+        let draggedElement = null;
+
+        function handleDragStart(e) {
+            draggedElement = this;
+            this.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function handleDragEnd(e) {
+            this.classList.remove('dragging');
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            const dropZone = e.target.closest('.drop-zone');
+            if (dropZone) {
+                dropZone.classList.add('drag-over');
+            }
+        }
+
+        function handleDragLeave(e) {
+            const dropZone = e.target.closest('.drop-zone');
+            if (dropZone && !dropZone.contains(e.relatedTarget)) {
+                dropZone.classList.remove('drag-over');
+            }
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            const dropZone = e.target.closest('.drop-zone');
+            if (dropZone && draggedElement) {
+                dropZone.classList.remove('drag-over');
+                const h3 = dropZone.querySelector('h3');
+                if (h3) {
+                    dropZone.insertBefore(draggedElement, h3.nextSibling);
+                } else {
+                    dropZone.appendChild(draggedElement);
+                }
+
+                const zone = dropZone.dataset.zone;
+                const trait = draggedElement.dataset.trait;
+                
+                if (!appState.selections.level4[zone]) {
+                    appState.selections.level4[zone] = [];
+                }
+                if (!appState.selections.level4[zone].includes(trait)) {
+                    appState.selections.level4[zone].push(trait);
+                }
+
+                const otherZone = zone === 'before' ? 'becoming' : 'before';
+                if (appState.selections.level4[otherZone]) {
+                    const idx = appState.selections.level4[otherZone].indexOf(trait);
+                    if (idx > -1) {
+                        appState.selections.level4[otherZone].splice(idx, 1);
+                    }
+                }
+            }
+        }
+
+        // LEVEL 5: Core Values
+        function loadLevel5() {
+            const values = [
+                { name: 'Authenticity', desc: 'Being genuine versus performing' },
+                { name: 'Connection', desc: 'Deep relationships and belonging' },
+                { name: 'Freedom', desc: 'Autonomy and self-determination' },
+                { name: 'Justice', desc: 'Fairness and standing for what\'s right' },
+                { name: 'Growth', desc: 'Evolution and becoming' },
+                { name: 'Creativity', desc: 'Self-expression and making' },
+                { name: 'Safety', desc: 'Security and stability' },
+                { name: 'Joy', desc: 'Lightness and pleasure' },
+                { name: 'Strength', desc: 'Resilience and capability' },
+                { name: 'Purpose', desc: 'Meaning and contribution' },
+                { name: 'Adventure', desc: 'Exploration and new experiences' },
+                { name: 'Peace', desc: 'Calm and inner harmony' },
+                { name: 'Loyalty', desc: 'Commitment and dedication' },
+                { name: 'Wisdom', desc: 'Understanding and insight' },
+                { name: 'Courage', desc: 'Facing fears and acting anyway' }
+            ];
+
+            const html = `
+                <div class="drag-section">
+                    <div class="drag-instructions">
+                        <h3>Value Mapping</h3>
+                        <p>Drag values into categories based on their role in your journey</p>
+                    </div>
+
+                    <div class="drag-zone" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                        <div class="drop-zone" id="values-before" data-zone="before">
+                            <h3>Past Values</h3>
+                        </div>
+                        <div class="drop-zone" id="values-becoming" data-zone="becoming">
+                            <h3>Emerging Values</h3>
+                        </div>
+                        <div class="drop-zone" id="values-wantToBe" data-zone="wantToBe">
+                            <h3>Aspiring Values</h3>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <div class="section-header">
+                            <h3 class="section-title">Value Cards</h3>
+                            <p class="section-description">Drag these to sort them</p>
+                        </div>
+                        <div class="choice-grid">
+                            ${values.map(value => `
+                                <div class="drag-card" draggable="true" 
+                                     id="value-${value.name}" 
+                                     data-value="${value.name}"
+                                     style="cursor: move;">
+                                    <div style="font-weight: 600; margin-bottom: 0.5rem;">${value.name}</div>
+                                    <div style="font-size: 0.85rem; opacity: 0.8;">${value.desc}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <div class="interactive-section">
+                    <div class="section-header">
+                        <h3 class="section-title">Value Commitment</h3>
+                        <p class="section-description">Which value do you want to embody more fully?</p>
+                    </div>
+                    <textarea id="level5Reflection" 
+                              placeholder="Reflect on the value that calls to you..."></textarea>
+                </div>
+            `;
+
+            document.getElementById('level5Content').innerHTML = html;
+            
+            document.querySelectorAll('#level5Content .drag-card').forEach(card => {
+                card.addEventListener('dragstart', handleDragStart);
+                card.addEventListener('dragend', handleDragEnd);
+            });
+
+            document.querySelectorAll('#level5Content .drop-zone').forEach(zone => {
+                zone.addEventListener('dragover', handleDragOver);
+                zone.addEventListener('dragleave', handleDragLeave);
+                zone.addEventListener('drop', handleValueDrop);
+            });
+        }
+
+        function handleValueDrop(e) {
+            e.preventDefault();
+            const dropZone = e.target.closest('.drop-zone');
+            if (dropZone && draggedElement) {
+                dropZone.classList.remove('drag-over');
+                const h3 = dropZone.querySelector('h3');
+                if (h3) {
+                    dropZone.insertBefore(draggedElement, h3.nextSibling);
+                } else {
+                    dropZone.appendChild(draggedElement);
+                }
+
+                const zone = dropZone.dataset.zone;
+                const valueName = draggedElement.dataset.value;
+                
+                if (!appState.selections.level5[zone]) {
+                    appState.selections.level5[zone] = [];
+                }
+                if (!appState.selections.level5[zone].includes(valueName)) {
+                    appState.selections.level5[zone].push(valueName);
+                }
+
+                ['before', 'becoming', 'wantToBe'].forEach(z => {
+                    if (z !== zone && appState.selections.level5[z]) {
+                        const idx = appState.selections.level5[z].indexOf(valueName);
+                        if (idx > -1) {
+                            appState.selections.level5[z].splice(idx, 1);
+                        }
+                    }
+                });
+            }
+        }
+
+        // Summary Generation
+        function generateSummary() {
+            const summaryDiv = document.getElementById('summaryContent');
+            let html = '';
+
+            const level1Cats = Object.values(appState.selections.level1).filter(cat => cat && cat.length > 0);
+            if (level1Cats.length > 0) {
+                html += `
+                    <div class="summary-card">
+                        <h3>Surface & Style</h3>
+                        ${level1Cats.map(cat => 
+                            `<div class="summary-item">${cat.join(', ')}</div>`
+                        ).join('')}
+                    </div>
+                `;
+            }
+
+            if (appState.selections.level3.friendshipQualities) {
+                html += `
+                    <div class="summary-card">
+                        <h3>Connection Essentials</h3>
+                        <div class="summary-item">
+                            <strong>Core Qualities:</strong> ${appState.selections.level3.friendshipQualities.join(', ')}
+                        </div>
+                        ${appState.selections.level3.dealbreakers ? 
+                            `<div class="summary-item"><strong>Boundaries:</strong> ${appState.selections.level3.dealbreakers.join(', ')}</div>` 
+                        : ''}
+                    </div>
+                `;
+            }
+
+            if (appState.selections.level4.before?.length > 0 || appState.selections.level4.becoming?.length > 0) {
+                html += `
+                    <div class="summary-card">
+                        <h3>Transformation Journey</h3>
+                        ${appState.selections.level4.before.length > 0 ? 
+                            `<div class="summary-item"><strong>Before:</strong> ${appState.selections.level4.before.join(', ')}</div>` 
+                        : ''}
+                        ${appState.selections.level4.becoming.length > 0 ? 
+                            `<div class="summary-item"><strong>Becoming:</strong> ${appState.selections.level4.becoming.join(', ')}</div>` 
+                        : ''}
+                    </div>
+                `;
+            }
+
+            if (appState.selections.level5.before?.length > 0 || appState.selections.level5.becoming?.length > 0 || appState.selections.level5.wantToBe?.length > 0) {
+                html += `
+                    <div class="summary-card">
+                        <h3>Value Evolution</h3>
+                        ${appState.selections.level5.before.length > 0 ? 
+                            `<div class="summary-item"><strong>Past:</strong> ${appState.selections.level5.before.join(', ')}</div>` 
+                        : ''}
+                        ${appState.selections.level5.becoming.length > 0 ? 
+                            `<div class="summary-item"><strong>Emerging:</strong> ${appState.selections.level5.becoming.join(', ')}</div>` 
+                        : ''}
+                        ${appState.selections.level5.wantToBe.length > 0 ? 
+                            `<div class="summary-item"><strong>Aspiring:</strong> ${appState.selections.level5.wantToBe.join(', ')}</div>` 
+                        : ''}
+                    </div>
+                `;
+            }
+
+            summaryDiv.innerHTML = html || '<p style="text-align: center; color: var(--warm-gray); padding: 3rem;">Complete the levels to see your journey map here.</p>';
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            initProgressTracker();
+        });
+
+        // Prevent accidental refresh
+        window.addEventListener('beforeunload', (e) => {
+            if (appState.levelsCompleted.length > 0) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+    </script>
+</body>
+</html>
